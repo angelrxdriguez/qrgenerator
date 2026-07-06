@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Studio — Generador de códigos QR personalizados</title>
+  <meta name="description" content="Genera códigos QR de tu web con tus colores, degradados, estilos y logo central sin romper el escaneo. Exporta en PNG, SVG, JPEG o WEBP. Gratis y 100% en tu navegador.">
+  <meta name="theme-color" content="#2563EB">
+  <meta property="og:title" content="QR Studio — QR personalizados con tu color y tu logo">
+  <meta property="og:description" content="Códigos QR con colores, degradados, estilos y logo central. Exporta en PNG, SVG, JPEG o WEBP.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <header class="topbar container">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32">
+          <rect width="32" height="32" rx="8" fill="#2563EB"/>
+          <g fill="#fff">
+            <rect x="6" y="6" width="5" height="5" rx="1.2"/>
+            <rect x="13.5" y="6" width="5" height="5" rx="2.5"/>
+            <rect x="21" y="6" width="5" height="5" rx="1.2"/>
+            <rect x="6" y="13.5" width="5" height="5" rx="2.5"/>
+            <rect x="21" y="13.5" width="5" height="5" rx="2.5"/>
+            <rect x="6" y="21" width="5" height="5" rx="1.2"/>
+            <rect x="13.5" y="21" width="5" height="5" rx="2.5"/>
+            <rect x="21" y="21" width="5" height="5" rx="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>QR Studio</h1>
+        <p>Generador de códigos QR personalizados</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout container">
+
+    <!-- ==================== columna de controles ==================== -->
+    <section class="controls" aria-label="Opciones del código QR">
+
+      <!-- 01 · contenido -->
+      <article class="card">
+        <header class="card-head">
+          <h2>Contenido</h2>
+        </header>
+        <div class="field">
+          <div class="label-row">
+            <label for="urlInput">URL o texto del QR</label>
+            <span class="counter" id="charCount">0 caracteres</span>
+          </div>
+          <div class="input-wrap">
+            <input type="url" id="urlInput" placeholder="https://tu-web.com" autocomplete="off" spellcheck="false" autofocus>
+            <svg id="urlOk" class="url-ok hidden" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 .8A7.2 7.2 0 1 0 8 15.2 7.2 7.2 0 0 0 8 .8Zm3.4 5.3-4 4.6a.75.75 0 0 1-1.11.03L4.4 8.8a.75.75 0 1 1 1.08-1.04l1.32 1.38 3.47-3.99a.75.75 0 0 1 1.13.98Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="assist-row">
+            <button type="button" id="btnHttps" class="chip-btn hidden">Añadir https://</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 · color -->
+      <article class="card">
+        <header class="card-head">
+          <h2>Color</h2>
+        </header>
+
+        <div class="field">
+          <label>Color del QR</label>
+          <div id="colorMain"></div>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <span class="switch-label">Degradado</span>
+            <p class="field-help">Mezcla dos colores en los puntos del QR.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="swGradient">
+            <span class="track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="subpanel hidden" id="gradientPanel">
+          <div class="field">
+            <label>Segundo color</label>
+            <div id="colorGrad"></div>
+          </div>
+          <div class="row-split">
+            <div class="field">
+              <label>Tipo</label>
+              <div class="segment" id="segGradType">
+                <button type="button" data-value="linear">Lineal</button>
+                <button type="button" data-value="radial">Radial</button>
+              </div>
+            </div>
+            <div class="field" id="rotField">
+              <div class="label-row">
+                <label for="rangeRot">Rotación</label>
+                <output id="outRot">45°</output>
+              </div>
+              <input type="range" id="rangeRot" min="0" max="360" step="5" value="45">
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Fondo</label>
+          <div id="colorBg"></div>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <span class="switch-label">Fondo transparente</span>
+            <p class="field-help">Ideal para PNG, SVG y WEBP.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="chkTransparent">
+            <span class="track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <span class="switch-label">Color distinto en las esquinas</span>
+            <p class="field-help">Personaliza los "ojos" del QR.</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="swCorners">
+            <span class="track" aria-hidden="true"></span>
+          </label>
+        </div>
+
+        <div class="subpanel hidden" id="cornerPanel">
+          <div class="field">
+            <label>Color de las esquinas</label>
+            <div id="colorCorner"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · estilo -->
+      <article class="card">
+        <header class="card-head">
+          <h2>Estilo</h2>
+        </header>
+
+        <div class="field">
+          <label>Forma de los puntos</label>
+          <div class="option-grid" id="gridDots">
+            <button type="button" class="opt" data-value="square" aria-label="Puntos cuadrados">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3" width="12" height="12"/></svg>
+              <span>Cuadrado</span>
+            </button>
+            <button type="button" class="opt" data-value="rounded" aria-label="Puntos redondeados">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="3.2"/></svg>
+              <span>Redondeado</span>
+            </button>
+            <button type="button" class="opt" data-value="extra-rounded" aria-label="Puntos muy redondeados">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="3" y="3" width="12" height="12" rx="6"/></svg>
+              <span>Muy redondo</span>
+            </button>
+            <button type="button" class="opt" data-value="dots" aria-label="Puntos circulares">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.2"/></svg>
+              <span>Puntos</span>
+            </button>
+            <button type="button" class="opt" data-value="classy" aria-label="Puntos estilo hoja">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 8 Q3 3 8 3 L15 3 L15 10 Q15 15 10 15 L3 15 Z"/></svg>
+              <span>Hoja</span>
+            </button>
+            <button type="button" class="opt" data-value="classy-rounded" aria-label="Puntos estilo hoja suave">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9.5 Q3 3 9.5 3 L15 3 L15 8.5 Q15 15 8.5 15 L3 15 Z"/></svg>
+              <span>Hoja suave</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Esquinas — marco</label>
+          <div class="option-grid" id="gridCornerSquare">
+            <button type="button" class="opt" data-value="square" aria-label="Marco cuadrado">
+              <svg class="stroked" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.6" y="3.6" width="10.8" height="10.8"/></svg>
+              <span>Cuadrado</span>
+            </button>
+            <button type="button" class="opt" data-value="extra-rounded" aria-label="Marco redondeado">
+              <svg class="stroked" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.6" y="3.6" width="10.8" height="10.8" rx="4.2"/></svg>
+              <span>Redondeado</span>
+            </button>
+            <button type="button" class="opt" data-value="dot" aria-label="Marco circular">
+              <svg class="stroked" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="5.4"/></svg>
+              <span>Círculo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Esquinas — centro</label>
+          <div class="option-grid" id="gridCornerDot">
+            <button type="button" class="opt" data-value="square" aria-label="Centro cuadrado">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><rect x="5.5" y="5.5" width="7" height="7"/></svg>
+              <span>Cuadrado</span>
+            </button>
+            <button type="button" class="opt" data-value="dot" aria-label="Centro circular">
+              <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.8"/></svg>
+              <span>Punto</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="rangeMargin">Margen (zona de silencio)</label>
+            <output id="outMargin">6%</output>
+          </div>
+          <input type="range" id="rangeMargin" min="0" max="15" step="1" value="6">
+        </div>
+      </article>
+
+      <!-- 04 · logo central -->
+      <article class="card">
+        <header class="card-head">
+          <h2>Logo central</h2>
+        </header>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Subir logo: arrastra una imagen o haz clic para elegirla">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.2c.3 0 .58.12.79.33l3.6 3.6a1.1 1.1 0 0 1-1.56 1.56L13.1 6.96V14.5a1.1 1.1 0 0 1-2.2 0V6.96L9.17 8.69a1.1 1.1 0 1 1-1.56-1.56l3.6-3.6c.21-.21.5-.33.79-.33ZM5 14.4a1.1 1.1 0 0 1 1.1 1.1v2.3c0 .5.4.9.9.9h10c.5 0 .9-.4.9-.9v-2.3a1.1 1.1 0 0 1 2.2 0v2.3a3.1 3.1 0 0 1-3.1 3.1H7a3.1 3.1 0 0 1-3.1-3.1v-2.3A1.1 1.1 0 0 1 5 14.4Z" fill="currentColor"/>
+          </svg>
+          <p><strong>Arrastra tu logo aquí</strong> o haz clic para elegirlo</p>
+          <p class="mini">PNG, JPG o SVG. También puedes pegarlo con Ctrl+V.</p>
+          <input type="file" id="fileLogo" accept="image/*" hidden>
+        </div>
+
+        <div class="logo-loaded hidden" id="logoLoaded">
+          <img id="logoThumb" alt="Logo cargado">
+          <div class="logo-meta">
+            <p id="logoName"></p>
+            <p class="mini" id="logoInfo"></p>
+          </div>
+          <button type="button" id="btnRemoveLogo" class="btn-mini">Quitar</button>
+        </div>
+
+        <div id="logoControls">
+          <div class="field">
+            <div class="label-row">
+              <label for="rangeLogoSize">Tamaño del logo</label>
+              <output id="outLogoSize">30%</output>
+            </div>
+            <input type="range" id="rangeLogoSize" min="15" max="40" step="1" value="30" disabled>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="rangeLogoMargin">Respiro alrededor</label>
+              <output id="outLogoMargin">8 px</output>
+            </div>
+            <input type="range" id="rangeLogoMargin" min="0" max="24" step="1" value="8" disabled>
+          </div>
+          <div class="switch-row">
+            <div>
+              <span class="switch-label">Despejar el fondo del logo</span>
+              <p class="field-help">Quita los puntos que quedan debajo para que se vea limpio.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="swHideDots" checked disabled>
+              <span class="track" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <p class="ec-note">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .9 13.8 3v4.3c0 3.6-2.5 6.6-5.8 7.8C4.7 13.9 2.2 10.9 2.2 7.3V3L8 .9Zm2.9 5-3.6 4.1a.7.7 0 0 1-1.03.03L4.8 8.5a.7.7 0 1 1 1-.97l.94.98 3.1-3.55a.7.7 0 0 1 1.06.92Z" fill="currentColor"/></svg>
+          Con logo, la corrección de errores sube automáticamente a <b>H (30% de redundancia)</b>: el QR sigue escaneándose aunque el centro esté cubierto.
+        </p>
+      </article>
+    </section>
+
+    <!-- ==================== columna de vista previa ==================== -->
+    <aside class="preview-col" aria-label="Vista previa y exportación">
+
+      <article class="card preview-card">
+        <header class="card-head">
+          <h2>Vista previa</h2>
+        </header>
+        <div class="qr-stage" id="qrStage">
+          <div id="qrTarget"></div>
+          <div class="example-tag" id="exampleTag">Ejemplo — escribe tu URL</div>
+        </div>
+        <p class="preview-meta" id="previewMeta">1024 × 1024 px · PNG · corrección M</p>
+        <div class="hints" id="hints"></div>
+      </article>
+
+      <article class="card export-card">
+        <header class="card-head">
+          <h2>Exportar</h2>
+        </header>
+
+        <div class="field">
+          <label>Formato</label>
+          <div class="segment strong" id="segFormat">
+            <button type="button" data-value="png">PNG</button>
+            <button type="button" data-value="svg">SVG</button>
+            <button type="button" data-value="jpeg">JPEG</button>
+            <button type="button" data-value="webp">WEBP</button>
+          </div>
+          <p class="mini-warn hidden" id="jpegNote">JPEG no admite transparencia: se exportará con fondo blanco.</p>
+        </div>
+
+        <div class="field">
+          <label>Tamaño</label>
+          <div class="segment" id="segSize">
+            <button type="button" data-value="256">256px</button>
+            <button type="button" data-value="512">512px</button>
+            <button type="button" data-value="1024">1024px</button>
+            <button type="button" data-value="2048">2048px</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label>Corrección de errores</label>
+            <span class="chip-auto hidden" id="ecAuto">automática por el logo</span>
+          </div>
+          <div class="segment" id="segEC">
+            <button type="button" data-value="L" title="Básica · recupera un 7% dañado">L</button>
+            <button type="button" data-value="M" title="Media · recupera un 15% dañado">M</button>
+            <button type="button" data-value="Q" title="Alta · recupera un 25% dañado">Q</button>
+            <button type="button" data-value="H" title="Máxima · recupera un 30% dañado">H</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnDownload">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.2c.6 0 1.1.5 1.1 1.1v7.2l2.3-2.3a1.1 1.1 0 0 1 1.55 1.56l-4.17 4.17a1.1 1.1 0 0 1-1.56 0L5.05 9.76A1.1 1.1 0 0 1 6.6 8.2l2.3 2.3V3.3c0-.6.5-1.1 1.1-1.1ZM3.6 14.6a1.1 1.1 0 0 1 1.1 1.1v.6c0 .28.22.5.5.5h9.6a.5.5 0 0 0 .5-.5v-.6a1.1 1.1 0 0 1 2.2 0v.6a2.7 2.7 0 0 1-2.7 2.7H5.2a2.7 2.7 0 0 1-2.7-2.7v-.6a1.1 1.1 0 0 1 1.1-1.1Z" fill="currentColor"/></svg>
+          <span id="downloadLabel">Descargar PNG · 1024 px</span>
+        </button>
+        <button type="button" class="btn-ghost" id="btnCopy">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 2.5h7A2.5 2.5 0 0 1 17 5v7a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 5 12V5a2.5 2.5 0 0 1 2.5-2.5Zm0 1.8a.7.7 0 0 0-.7.7v7c0 .39.31.7.7.7h7a.7.7 0 0 0 .7-.7V5a.7.7 0 0 0-.7-.7h-7ZM3.2 6.1v7.4a3.3 3.3 0 0 0 3.3 3.3h7.4a1.1 1.1 0 0 1 0 2.2H6.5A5.5 5.5 0 0 1 1 13.5V6.1a1.1 1.1 0 0 1 2.2 0Z" fill="currentColor"/></svg>
+          Copiar PNG
+        </button>
+
+        <p class="privacy mini">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2a3.6 3.6 0 0 1 3.6 3.6v1.6h.4c.88 0 1.6.72 1.6 1.6v4.8c0 .88-.72 1.6-1.6 1.6H4c-.88 0-1.6-.72-1.6-1.6V8c0-.88.72-1.6 1.6-1.6h.4V4.8A3.6 3.6 0 0 1 8 1.2Zm0 1.7a1.9 1.9 0 0 0-1.9 1.9v1.6h3.8V4.8A1.9 1.9 0 0 0 8 2.9Z" fill="currentColor"/></svg>
+          Todo se genera en tu navegador: tu URL y tu logo nunca salen de tu equipo.
+        </p>
+      </article>
+    </aside>
+  </main>
+
+  <footer class="container">
+    <p>© <span id="year">2026</span> QR Studio</p>
+    <a class="credit" href="https://github.com/angelrxdriguez" target="_blank" rel="noopener noreferrer" title="by: angelrxdriguez in GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" fill="currentColor"/></svg>
+      by: angelrxdriguez in GitHub
+    </a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./lib/qr-code-styling.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
